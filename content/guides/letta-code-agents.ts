@@ -30,6 +30,8 @@ agents:
       context_window: 32000
     system_prompt:
       value: "Use the memory filesystem and skills to complete user requests."
+    include_base_tools: false
+    include_base_tool_rules: false
     memory:
       mode: memfs
       bare_repo: auto
@@ -43,6 +45,22 @@ agents:
       APP_AGENT_TOKEN:
         from_env: APP_AGENT_TOKEN
         preserve_existing: true`,
+      },
+    },
+    {
+      heading: "Base Tools",
+      content:
+        "MemFS agents default to include_base_tools: false and include_base_tool_rules: false. This keeps Letta Code agents on an explicit server-tool allowlist while skills and the sandbox handle domain behavior. Classic block agents keep base tools enabled by default for backward compatibility. To opt a MemFS agent into server tools, set include_base_tools: true and list the tools you want, such as conversation_search.",
+      code: {
+        language: "yaml",
+        title: "Opt into server tools",
+        code: `agents:
+  - name: code-agent
+    include_base_tools: true
+    tools:
+      - conversation_search
+    memory:
+      mode: memfs`,
       },
     },
     {
