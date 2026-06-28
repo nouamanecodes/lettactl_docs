@@ -25,6 +25,7 @@ export const navigation: NavItem[] = [
       { title: "Frontend Uploads", href: "/guides/frontend-uploads" },
       { title: "Agent Calibration", href: "/guides/agent-calibration" },
       { title: "Conversations", href: "/guides/conversations" },
+      { title: "Letta Code Agents", href: "/guides/letta-code-agents" },
       { title: "Bulk Messaging", href: "/guides/bulk-messaging" },
       { title: "Safe Tool Design in a Web App", href: "/guides/safe-tool-design" },
       { title: "LettaBot Integration", href: "/guides/lettabot-integration" },

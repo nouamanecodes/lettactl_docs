@@ -21,6 +21,7 @@ import { guide as safeToolDesign } from "./safe-tool-design"
 import { guide as lettabotIntegration } from "./lettabot-integration"
 import { guide as conversations } from "./conversations"
 import { guide as runTracking } from "./run-tracking"
+import { guide as lettaCodeAgents } from "./letta-code-agents"
 
 export const guides: Record<string, GuidePage> = {
   "importing-existing-agents": importingExistingAgents,
@@ -35,6 +36,7 @@ export const guides: Record<string, GuidePage> = {
   "lettabot-integration": lettabotIntegration,
   conversations,
   "run-tracking": runTracking,
+  "letta-code-agents": lettaCodeAgents,
 }
 
 export const guideSlugs = Object.keys(guides)

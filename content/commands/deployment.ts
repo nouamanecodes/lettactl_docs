@@ -7,7 +7,7 @@ export const groupDescription =
 export const commands: CommandDoc[] = [
   {
     name: "apply",
-    description: "Deploy agents from a YAML configuration file. The diff engine compares desired state against server state and applies only the necessary changes.",
+    description: "Deploy agents, MemFS skills, and Letta Code secrets from a YAML configuration file. The diff engine compares desired state against server state and applies only the necessary changes.",
     usage: "lettactl apply [options]",
     flags: [
       { flag: "--file", short: "-f", description: "Agent YAML configuration file", type: "string", default: "agents.yml" },
@@ -49,10 +49,12 @@ export const commands: CommandDoc[] = [
       { title: "Deploy and recalibrate", code: "lettactl apply -f fleet.yaml --recalibrate" },
       { title: "Recalibrate with custom message", code: "lettactl apply -f fleet.yaml --recalibrate --recalibrate-message 'Your tools have been updated.'" },
       { title: "Recalibrate specific agents", code: "lettactl apply -f fleet.yaml --recalibrate --recalibrate-tags 'role:support'" },
+      { title: "Deploy Letta Code agent MemFS and secrets", code: "lettactl apply -f fleet.yaml --root . --dry-run\nlettactl apply -f fleet.yaml --root ." },
     ],
     notes: [
       "Block changes automatically recompile all conversations for affected agents (Letta 0.16.7+). Use --skip-recompile to opt out.",
       "Supports declarative conversations — declare `conversations` in agent YAML with a `summary` field. They are created on apply and matched by summary on re-apply (idempotent).",
+      "For Letta Code agents, set `memory.mode: memfs`, use `memory.template_dir` for system files, `memory.skills[].from_dir` for skill directories, and `global-secrets` or `agents[].secrets` for secret sync.",
     ],
     seeAlso: ["validate", "get agents"],
   },
