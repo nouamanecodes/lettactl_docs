@@ -14,7 +14,7 @@ export const guide: GuidePage = {
     {
       heading: "Fleet YAML",
       content:
-        "Set memory.mode to memfs. template_dir copies a full directory into the agent's MemFS. skills entries copy directories that contain SKILL.md into skills/<name>. Agent secrets override globals and are redacted from output.",
+        "Set memory.mode to memfs. template_dir copies a full directory into the agent's MemFS. files entries add explicit from_file or inline value content. Prefer from_file for tracked markdown. skills entries copy directories that contain SKILL.md into skills/<name>. Use preserve_existing_paths for mutable files that should be seeded once and then preserved. Agent secrets override globals and are redacted from output.",
       code: {
         language: "yaml",
         title: "fleet.yaml",
@@ -36,6 +36,14 @@ agents:
       mode: memfs
       bare_repo: auto
       template_dir: agents/code-agent/memfs
+      preserve_existing_paths:
+        - system/persona.md
+        - system/state.md
+      files:
+        - to: system/important_variables.md
+          from_file: agents/code-agent/memfs/system/important_variables.md
+          template_vars:
+            COMPANY_ID: company-123
       skills:
         - name: app-api
           from_dir: agents/skills/app-api
