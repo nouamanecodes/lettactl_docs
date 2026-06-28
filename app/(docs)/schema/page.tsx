@@ -66,6 +66,14 @@ export default function SchemaPage() {
           </tr>
           <tr>
             <td>
+              <code className={styles.inlineCode}>global-secrets</code>{" "}
+              <span className={styles.optional}>optional</span>
+            </td>
+            <td><span className={styles.type}>Record&lt;string, SecretConfig&gt;</span></td>
+            <td>Letta Code secrets synced to every agent.</td>
+          </tr>
+          <tr>
+            <td>
               <code className={styles.inlineCode}>root_path</code>{" "}
               <span className={styles.optional}>optional</span>
             </td>
@@ -212,6 +220,18 @@ agents:
             <td>Agent-specific memory blocks.</td>
           </tr>
           <tr>
+            <td><code className={styles.inlineCode}>memory</code></td>
+            <td><span className={styles.type}>MemoryConfig</span></td>
+            <td>&mdash;</td>
+            <td>Git-backed MemFS config for Letta Code agents.</td>
+          </tr>
+          <tr>
+            <td><code className={styles.inlineCode}>secrets</code></td>
+            <td><span className={styles.type}>Record&lt;string, SecretConfig&gt;</span></td>
+            <td>&mdash;</td>
+            <td>Per-agent Letta Code secrets. Overrides global-secrets.</td>
+          </tr>
+          <tr>
             <td><code className={styles.inlineCode}>archives</code></td>
             <td><span className={styles.type}>ArchiveConfig[]</span></td>
             <td>&mdash;</td>
@@ -246,6 +266,109 @@ agents:
           </tr>
         </tbody>
       </table>
+
+      <hr className={styles.divider} />
+
+      {/* ── MEMFS ── */}
+      <h2 className={styles.sectionTitle}>MemoryConfig</h2>
+      <p className={styles.paragraph}>
+        Git-backed memory filesystem config for Letta Code agents. Use this
+        when moving durable system files and agent-owned skills into MemFS.
+      </p>
+      <table className={styles.table}>
+        <thead>
+          <tr>
+            <th>Field</th>
+            <th>Type</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code className={styles.inlineCode}>mode</code></td>
+            <td><span className={styles.type}>&quot;memfs&quot;</span></td>
+            <td>Enable MemFS reconciliation for the agent.</td>
+          </tr>
+          <tr>
+            <td><code className={styles.inlineCode}>bare_repo</code></td>
+            <td><span className={styles.type}>string</span></td>
+            <td>Path to the bare repo, or auto to let lettactl manage it.</td>
+          </tr>
+          <tr>
+            <td><code className={styles.inlineCode}>template_dir</code></td>
+            <td><span className={styles.type}>string</span></td>
+            <td>Directory copied into the agent MemFS, commonly system files.</td>
+          </tr>
+          <tr>
+            <td><code className={styles.inlineCode}>skills</code></td>
+            <td><span className={styles.type}>SkillSource[]</span></td>
+            <td>Skill directories containing SKILL.md, copied to skills/&lt;name&gt;.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <CodeBlock
+        code={`memory:
+  mode: memfs
+  bare_repo: auto
+  template_dir: agents/code-agent/memfs
+  skills:
+    - name: app-api
+      from_dir: agents/skills/app-api`}
+        language="yaml"
+        title="MemoryConfig example"
+      />
+
+      <hr className={styles.divider} />
+
+      {/* ── SECRETS ── */}
+      <h2 className={styles.sectionTitle}>SecretConfig</h2>
+      <p className={styles.paragraph}>
+        Letta Code secrets are synced to agent state and redacted from output.
+        Use global-secrets for shared values and agents[].secrets for per-agent
+        identity or authorization.
+      </p>
+      <table className={styles.table}>
+        <thead>
+          <tr>
+            <th>Field</th>
+            <th>Type</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code className={styles.inlineCode}>value</code></td>
+            <td><span className={styles.type}>string</span></td>
+            <td>Literal non-sensitive value, such as an API base URL.</td>
+          </tr>
+          <tr>
+            <td><code className={styles.inlineCode}>from_env</code></td>
+            <td><span className={styles.type}>string</span></td>
+            <td>Name of the environment variable to read at apply time.</td>
+          </tr>
+          <tr>
+            <td><code className={styles.inlineCode}>preserve_existing</code></td>
+            <td><span className={styles.type}>boolean</span></td>
+            <td>Keep the remote value when from_env is unset or empty.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <CodeBlock
+        code={`global-secrets:
+  APP_API_BASE:
+    value: https://app.example.com
+
+agents:
+  - name: code-agent
+    secrets:
+      APP_AGENT_TOKEN:
+        from_env: APP_AGENT_TOKEN
+        preserve_existing: true`}
+        language="yaml"
+        title="SecretConfig example"
+      />
 
       <hr className={styles.divider} />
 
