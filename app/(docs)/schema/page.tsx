@@ -304,6 +304,11 @@ agents:
             <td><span className={styles.type}>SkillSource[]</span></td>
             <td>Skill directories containing SKILL.md, copied to skills/&lt;name&gt;.</td>
           </tr>
+          <tr>
+            <td><code className={styles.inlineCode}>prune_missing_skills</code></td>
+            <td><span className={styles.type}>boolean</span></td>
+            <td>When true, configured managed skill directories are reconciled exactly and stale skills/&lt;name&gt; files are deleted.</td>
+          </tr>
         </tbody>
       </table>
 
@@ -312,6 +317,7 @@ agents:
   mode: memfs
   bare_repo: auto
   template_dir: agents/code-agent/memfs
+  prune_missing_skills: true
   skills:
     - name: app-api
       from_dir: agents/skills/app-api`}
