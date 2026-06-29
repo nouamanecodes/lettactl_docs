@@ -55,6 +55,7 @@ export const commands: CommandDoc[] = [
       "Block changes automatically recompile all conversations for affected agents (Letta 0.16.7+). Use --skip-recompile to opt out.",
       "Supports declarative conversations — declare `conversations` in agent YAML with a `summary` field. They are created on apply and matched by summary on re-apply (idempotent).",
       "For Letta Code agents, set `memory.mode: memfs`, use `memory.template_dir` for system files, `memory.skills[].from_dir` for skill directories, and `global-secrets` or `agents[].secrets` for secret sync.",
+      "Set `memory.prune_missing_skills: true` when `memory.skills` is the app-managed skill catalog and deploys should delete stale skill files missing from the template.",
     ],
     seeAlso: ["validate", "get agents"],
   },

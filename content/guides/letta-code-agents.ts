@@ -14,7 +14,7 @@ export const guide: GuidePage = {
     {
       heading: "Fleet YAML",
       content:
-        "Set memory.mode to memfs. template_dir copies a full directory into the agent's MemFS. files entries add explicit from_file or inline value content. Prefer from_file for tracked markdown. skills entries copy directories that contain SKILL.md into skills/<name>. Use preserve_existing_paths for mutable files that should be seeded once and then preserved. Agent secrets override globals and are redacted from output.",
+        "Set memory.mode to memfs. template_dir copies a full directory into the agent's MemFS. files entries add explicit from_file or inline value content. Prefer from_file for tracked markdown. skills entries copy directories that contain SKILL.md into skills/<name>. Use preserve_existing_paths for mutable files that should be seeded once and then preserved. Set prune_missing_skills when memory.skills is the managed skill catalog and stale skill files should be deleted on deploy. Agent secrets override globals and are redacted from output.",
       code: {
         language: "yaml",
         title: "fleet.yaml",
@@ -39,6 +39,7 @@ agents:
       preserve_existing_paths:
         - system/persona.md
         - system/state.md
+      prune_missing_skills: true
       files:
         - to: system/important_variables.md
           from_file: agents/code-agent/memfs/system/important_variables.md
@@ -53,6 +54,25 @@ agents:
       APP_AGENT_TOKEN:
         from_env: APP_AGENT_TOKEN
         preserve_existing: true`,
+      },
+    },
+    {
+      heading: "Managed Skill Pruning",
+      content:
+        "By default, lettactl adds and updates skill files but preserves remote skill files that are not in the current template. This protects agent-authored or manually copied skills. If memory.skills is your app-managed skill catalog, set memory.prune_missing_skills: true so apply reconciles configured skills exactly and deletes stale skills/<name> files that disappeared from the template.",
+      code: {
+        language: "yaml",
+        title: "Prune app-managed skills",
+        code: `agents:
+  - name: code-agent
+    memory:
+      mode: memfs
+      prune_missing_skills: true
+      skills:
+        - name: saved-asset-recall
+          from_dir: agents/skills/saved-asset-recall
+        - name: preference-learning
+          from_dir: agents/skills/preference-learning`,
       },
     },
     {
